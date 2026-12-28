@@ -73,7 +73,23 @@
     "Viruses can't help being rude — they're uncultured 🙄",
     "Why is the amoeba sad? Its parents just split 💔",
   ];
-  const PUNS_THC = PUNS_HMI; // neuro + psych puns go here once approved
+  const PUNS_THC = [
+    "Does the name Pavlov ring a bell? No, but it makes my mouth water 🔔",
+    "Why did the neuron stay in bed all day? Low potential 🛌",
+    "A Freudian slip is when you say one thing but mean your mother 🛋️",
+    'The hippocampus at its retirement party: "Thanks for the memories" 🦛',
+    "Why was Pavlov's hair so soft? Classical conditioning 🧴",
+    "You know what really gets on my nerves? Myelin ⚡",
+    "Why does the spinal cord play in the brass section? Dorsal and ventral horns 🎺",
+    "Why was the neuron sent to the principal's office? Trouble controlling its impulses 🏫",
+    "How many psychiatrists does it take to change a lightbulb? One, but the bulb has to want to change 💡",
+    "Why are psychiatrists so calm? They have a lot of patients 🧘",
+    "The cerebellum gets invited to every party. It knows how to coordinate 🕺",
+    'Amygdala to prefrontal cortex: "You overthink everything" 😱',
+    "The sympathetic nervous system got kicked out of the party. Kept telling everyone to run 🏃",
+    "The neuron lost its job. It just couldn't make connections 🔌",
+    "The thalamus: it's a relay big deal 📡",
+  ];
 
   // ----- /dev review page: every behaviour in order, or pick the next one -----
   const DEV = document.documentElement.hasAttribute('data-dev');
