@@ -1,7 +1,15 @@
 (() => {
   'use strict';
 
-  const NAMES = ['Aria', 'Bella', 'Cole', 'Dani', 'Emma', 'Harrison', 'Henry', 'Michael', 'Renee', 'Rob'];
+  // One entry per curriculum block: its PEARLS group and (further down) its ticker puns.
+  // The newest block is the default; the panel button switches to the other one.
+  const BLOCKS = {
+    thc: { label: 'The Human Condition', names: ['Annie', 'Arianna', 'Cole', 'Eve', 'Kat', 'Miriam', 'Nathaniel', 'Regan', 'Stef', 'Thomas'] },
+    hmi: { label: 'HMI', names: ['Aria', 'Bella', 'Cole', 'Dani', 'Emma', 'Harrison', 'Henry', 'Michael', 'Renee', 'Rob'] },
+  };
+  let blockKey = 'thc';
+  try { if (localStorage.getItem('pw-block') === 'hmi') blockKey = 'hmi'; } catch (e) { /* no storage */ }
+  const NAMES = BLOCKS[blockKey].names;
   // ZSOM blue + gold first, then loud friends for contrast
   const PALETTE = ['#00338D', '#FFC72C', '#E6007E', '#00D1C1', '#0B1B4D', '#B6F000', '#7B2FF7', '#FF9E1B', '#FFFFFF', '#2F80ED'];
   const TEXT_ON = {
@@ -35,7 +43,7 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const body = document.body;
-  const PUNS = [
+  const PUNS_HMI = [
     "Triggers are obligate, not facultative 🎤",
     "Don't be so Gram-negative 🧫",
     "Catalase positive: we bubble under pressure 🫧",
@@ -65,6 +73,7 @@
     "Viruses can't help being rude — they're uncultured 🙄",
     "Why is the amoeba sad? Its parents just split 💔",
   ];
+  const PUNS_THC = PUNS_HMI; // neuro + psych puns go here once approved
 
   // ----- /dev review page: every behaviour in order, or pick the next one -----
   const DEV = document.documentElement.hasAttribute('data-dev');
@@ -119,6 +128,7 @@
     ch === ' ' ? '<span class="sp"></span>' : `<span style="animation-delay:${-i * 0.09}s">${ch}</span>`).join('');
 
   // ---------- ticker tape ----------
+  const PUNS = blockKey === 'hmi' ? PUNS_HMI : PUNS_THC;
   const ticker = document.querySelector('.marquee-inner');
   const tape = PUNS.join(' &nbsp;✦&nbsp; ') + ' &nbsp;✦&nbsp; ';
   ticker.innerHTML = `<span>${tape}</span><span>${tape}</span>`;
@@ -156,6 +166,15 @@
   const setPanelHidden = (hidden) => body.classList.toggle('panel-hidden', hidden);
   $('hidePanel').addEventListener('click', () => setPanelHidden(true));
   $('showPanel').addEventListener('click', () => setPanelHidden(false));
+  // Switch block: remember the choice and reload with that group and its puns.
+  const blockBtn = $('blockBtn');
+  blockBtn.textContent = blockKey === 'thc' ? '⏪ Revert to HMI' : '⏩ Back to The Human Condition';
+  blockBtn.addEventListener('click', () => {
+    if (spin || modalOpen) return;
+    try { localStorage.setItem('pw-block', blockKey === 'thc' ? 'hmi' : 'thc'); } catch (e) { return; }
+    location.reload();
+  });
+  $('blockName').textContent = BLOCKS[blockKey].label;
 
   // ---------- audio (all synthesized, no files) ----------
   let ac = null, master = null, noiseBuf = null, applauseBus = null, moodBus = null;

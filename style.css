@@ -198,6 +198,8 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; min-width:
 .row.done .name { text-decoration: line-through wavy var(--pink); opacity: .55; }
 .row .badge { margin-left: auto; font-size: .8rem; background: var(--purple); color: #fff; padding: 2px 8px; border-radius: 99px; }
 .buttons { display: grid; gap: 8px; margin-top: 14px; }
+.buttons button.quiet { background: #fff; color: var(--navy); font-size: .85rem; padding: 6px 10px; }
+.block-name { margin: 2px 0 8px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--pink); }
 .buttons button, .card button {
   font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1rem;
   padding: 9px 12px;
