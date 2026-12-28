@@ -327,7 +327,7 @@
     },
   ];
 
-  function applause(dur = 8, fanfare = -1) {
+  function applause(dur = 8, fanfare = -1, cheersOnly = false) {
     const a = audio(); if (!a) return;
     stopApplause();
     const t0 = a.currentTime + 0.05;
@@ -355,8 +355,28 @@
     roar.connect(rf); rf.connect(rg); rg.connect(bus);
     roar.start(t0); roar.stop(t0 + dur + 0.1);
 
+    // crowd cheers: swells of voice-shaped noise ("yeaaah!"), no pitched tones
+    for (let i = 0; cheersOnly && i < 6; i++) {
+      const w = t0 + (i === 0 ? 0.1 : rand(0.3, dur - 2)), len = rand(1.1, 1.7);
+      const src = a.createBufferSource();
+      src.buffer = noiseBuf; src.loop = true;
+      const g = a.createGain();
+      g.gain.setValueAtTime(0.0001, w);
+      g.gain.exponentialRampToValueAtTime(rand(0.5, 0.8), w + len * 0.3);
+      g.gain.exponentialRampToValueAtTime(0.0001, w + len);
+      [[rand(600, 750), 1.35, 3], [rand(1300, 1700), 1.5, 4]].forEach(([f, up, q]) => {
+        const bp = a.createBiquadFilter();
+        bp.type = 'bandpass'; bp.Q.value = q;
+        bp.frequency.setValueAtTime(f, w);
+        bp.frequency.exponentialRampToValueAtTime(f * up, w + len * 0.35);
+        bp.frequency.exponentialRampToValueAtTime(f * 1.1, w + len);
+        src.connect(bp); bp.connect(g);
+      });
+      g.connect(bus);
+      src.start(w, rand(0, 1)); src.stop(w + len + 0.05);
+    }
     // "WOOOO!" whoops
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; !cheersOnly && i < 4; i++) {
       const w = t0 + rand(0.2, dur - 2.5), f = rand(480, 820);
       const o = a.createOscillator(), g = a.createGain();
       o.type = 'triangle';
@@ -867,7 +887,7 @@
   $('spin').addEventListener('click', startSpin);
   $('remove').addEventListener('click', () => closeWinner(true));
   $('keep').addEventListener('click', () => closeWinner(false));
-  $('clapBtn').addEventListener('click', () => { applause(4); PARTIES[dealFrom('party', PARTIES.length)](); });
+  $('clapBtn').addEventListener('click', () => { applause(5, -1, true); PARTIES[dealFrom('party', PARTIES.length)](); });
   const onKey = (e) => {
     if (modalOpen) {
       // The pop-up only goes away when one of its buttons is clicked.
